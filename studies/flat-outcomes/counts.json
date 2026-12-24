@@ -1,0 +1,18 @@
+[
+  {
+    "horizon_minutes": 1,
+    "issued": 29673,
+    "observed": 28784,
+    "unchanged": 9234,
+    "correct_moving": 9544,
+    "correct_unchanged": 9196
+  },
+  {
+    "horizon_minutes": 5,
+    "issued": 28003,
+    "observed": 25999,
+    "unchanged": 2833,
+    "correct_moving": 11485,
+    "correct_unchanged": 2392
+  }
+]

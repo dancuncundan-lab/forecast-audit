@@ -6,9 +6,22 @@ A forecast made at 09:00 matches the actual value exactly. Its last input became
 
 Forecast Audit flags timing mistakes, conflicting copies and incomplete outcomes before calculating errors. Run it in your browser, in a Node.js script or as a command-line check. It needs no account, server, package installation or model code.
 
-![The synthetic example shows seven scored forecasts, four rejected records and one pending outcome. The expanded forecast uses an input that arrived four minutes late.](preview.png)
+## What if the price stays flat?
 
-## Try it locally
+We built Forecast Audit at One More Bit to check which forecasts belong in a score. In one partial trading session, the same one-minute forecasts scored **65.11%** on the question “Did the price rise?” and **48.82%** on direction when the price moved. The difference comes from how we count unchanged prices.
+
+| Horizon | Known outcomes | Unchanged | All known outcomes | Moves only | Difference |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 min | 28,784 | 32.08% | 65.11% | 48.82% | 16.29 pp |
+| 5 min | 25,999 | 10.90% | 53.38% | 49.58% | 3.80 pp |
+
+[Read the study](studies/flat-outcomes/README.md) or run `node studies/flat-outcomes/score.js` to reproduce the table from [two aggregate records](studies/flat-outcomes/counts.json). The study illustrates a scoring choice. It cannot establish trading performance.
+
+## Try the browser demo
+
+The browser demo below uses a separate, fictional CSV to show how the timing checks work.
+
+![The synthetic example shows seven scored forecasts, four rejected records and one pending outcome. The expanded forecast uses an input that arrived four minutes late.](preview.png)
 
 1. Download the repository as a ZIP and extract it.
 2. Open `index.html` in your browser. Choose **EN** or **RU**.
