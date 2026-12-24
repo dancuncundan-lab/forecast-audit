@@ -1,0 +1,20 @@
+{
+  "name": "omb-forecast-audit",
+  "version": "0.1.0",
+  "description": "Check a time-stamped forecast log for look-ahead, duplicate predictions and missing outcomes before scoring it.",
+  "license": "MIT",
+  "author": "One More Bit contributors",
+  "private": true,
+  "main": "forecast-audit.js",
+  "bin": {
+    "forecast-audit": "cli.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node cli.js examples/demo.csv"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": ["forecasting", "time-series", "look-ahead-bias", "forecast-evaluation"]
+}

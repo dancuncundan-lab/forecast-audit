@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Forecast Audit · One More Bit</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="report.css">
+  <script defer src="forecast-audit.js"></script>
+  <script defer src="report.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4M12 4v11m-5-6 5-5 5 5"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4M12 4v11m-5-5 5 5 5-5"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v6h5M9 13h6m-6 4h6"/></symbol>
+  </svg>
+  <header><div class="wrap nav">
+    <div class="brand"><img src="mark.svg" width="36" height="36" alt="">Forecast Audit</div>
+    <div class="by">One More Bit</div>
+    <div class="local"><svg aria-hidden="true"><use href="#lock"/></svg><span data-i18n="local"></span></div>
+    <div class="lang" role="group" aria-label="Language / Язык">
+      <button id="ru" lang="ru">RU</button><button id="en" lang="en">EN</button>
+    </div>
+  </div></header>
+  <main class="wrap">
+    <noscript>Для локального анализа включите JavaScript. Enable JavaScript to audit this file locally.</noscript>
+    <div class="hero">
+      <div>
+        <h1 data-i18n="title"></h1>
+        <div class="source">
+          <svg aria-hidden="true"><use href="#file"/></svg>
+          <bdi id="filename"></bdi><span class="dot">·</span>
+          <button id="demo" class="text-link"></button>
+        </div>
+      </div>
+      <div class="actions">
+        <input hidden type="file" id="upload-input" accept=".csv,text/csv">
+        <button class="btn primary" id="open"><svg aria-hidden="true"><use href="#upload"/></svg><span data-i18n="open"></span></button>
+        <button class="btn" id="save"><svg aria-hidden="true"><use href="#download"/></svg><span data-i18n="save"></span></button>
+      </div>
+    </div>
+    <div role="alert" id="error" hidden></div>
+    <div class="summary" aria-live="polite" aria-atomic="true">
+      <section class="coverage">
+        <h2 data-i18n="coverage"></h2>
+        <div class="coverage-body">
+          <div class="ring">
+            <svg viewBox="0 0 100 100" aria-hidden="true" id="ring"></svg>
+            <div><strong id="total"></strong><small data-i18n="total"></small></div>
+          </div>
+          <div id="legend"></div>
+        </div>
+      </section>
+      <section class="comparison">
+        <h2><span data-i18n="mae"></span><span class="abbr">MAE</span></h2>
+        <div id="bars"></div>
+        <div id="skill"></div>
+      </section>
+      <section class="metrics">
+        <div>
+          <h2 data-i18n="rmse"></h2>
+          <div><b id="rmse"></b><span class="abbr">RMSE</span></div>
+        </div>
+        <div>
+          <h2 data-i18n="bias"></h2>
+          <div><b id="bias"></b><span class="abbr">BIAS</span></div>
+        </div>
+      </section>
+    </div>
+    <section class="journal">
+      <div class="tools">
+        <h2 data-i18n="journal"></h2>
+        <div id="filters" role="group"></div>
+      </div>
+      <div id="table-wrap">
+        <table>
+          <thead><tr>
+            <th scope="col">#</th>
+            <th scope="col" data-i18n="series"></th>
+            <th scope="col" data-i18n="issued"></th>
+            <th scope="col" class="num" data-i18n="prediction"></th>
+            <th scope="col" class="num" data-i18n="actual"></th>
+            <th scope="col" class="num" data-i18n="error"></th>
+            <th scope="col" data-i18n="status"></th>
+            <th scope="col" class="arrow-cell"><span class="sr-only" data-i18n="details"></span></th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="pages"><span id="page-count"></span>
+        <div>
+          <button id="previous" class="text-link" data-i18n="previous"></button>
+          <button id="next" class="text-link" data-i18n="next"></button>
+        </div>
+      </div>
+    </section>
+    <details id="format">
+      <summary data-i18n="format"></summary>
+      <p data-i18n="schema"></p>
+      <code>series,known_at,issued_at,target_at,observed_at,prediction,actual,baseline</code>
+      <p data-i18n="caveat"></p>
+      <button class="text-link" id="template" data-i18n="template"></button>
+    </details>
+    <footer><span>One More Bit &nbsp; / &nbsp; Forecast Audit 0.1.0</span><span data-i18n="privacy"></span></footer>
+  </main>
+  <script type="text/plain" id="sample">series,known_at,issued_at,target_at,observed_at,prediction,actual,baseline
+ALPHA,2026-02-03T08:59:00Z,2026-02-03T09:00:00Z,2026-02-03T10:00:00Z,2026-02-03T10:03:00Z,12.1,12.4,12.9
+BETA,2026-02-03T09:04:00Z,2026-02-03T09:00:00Z,2026-02-03T10:00:00Z,2026-02-03T10:01:00Z,8.2,8.2,8.4
+GAMMA,2026-02-03T08:55:00Z,2026-02-03T09:00:00Z,2026-02-03T10:00:00Z,2026-02-03T10:05:00Z,18.9,18.2,19.1
+ALPHA,2026-02-03T09:58:00Z,2026-02-03T10:00:00Z,2026-02-03T11:00:00Z,2026-02-03T11:03:00Z,12.6,12.2,12.4
+BETA,2026-02-03T09:59:00Z,2026-02-03T10:00:00Z,2026-02-03T11:00:00Z,2026-02-03T11:01:00Z,8.8,8.3,8.2
+BETA,2026-02-03T09:59:00Z,2026-02-03T10:00:00Z,2026-02-03T11:00:00Z,2026-02-03T11:01:00Z,8.3,8.3,8.2
+GAMMA,2026-02-03T10:00:00Z,2026-02-03T10:00:00Z,2026-02-03T11:00:00Z,2026-02-03T11:02:00Z,18.3,18.6,18.2
+ALPHA,2026-02-03T10:57:00Z,2026-02-03T11:00:00Z,2026-02-03T12:00:00Z,2026-02-03T12:03:00Z,12.4,12.5,12.2
+BETA,2026-02-03T10:59:00Z,2026-02-03T11:00:00Z,2026-02-03T12:00:00Z,2026-02-03T11:45:00Z,8.6,8.6,8.3
+GAMMA,2026-02-03T10:58:00Z,2026-02-03T11:00:00Z,2026-02-03T12:00:00Z,2026-02-03T12:05:00Z,18.3,18.1,18.6
+ALPHA,2026-02-03T11:59:00Z,2026-02-03T12:00:00Z,2026-02-03T13:00:00Z,2026-02-03T13:02:00Z,12.8,13.0,12.5
+BETA,2026-02-03T11:58:00Z,2026-02-03T12:00:00Z,2026-02-03T13:00:00Z,,8.8,,8.6</script>
+</body>
+</html>
